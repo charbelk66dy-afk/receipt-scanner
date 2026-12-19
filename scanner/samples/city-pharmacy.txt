@@ -1,0 +1,11 @@
+CITY PHARMACY
+Hamra Street, Beirut
+Date: 20/11/2026 18:45
+--------------------------
+VITAMIN C 1000   1 x 12.50
+BANDAGES         2 x 3.25
+TOOTHPASTE       1 x 4.75
+--------------------------
+SUBTOTAL              23.75
+VAT 11%                2.61
+TOTAL USD $           26.36

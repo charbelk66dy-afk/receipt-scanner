@@ -1,0 +1,147 @@
+<receipts>
+  <receipt>
+    <id>53f0df44-0a47-4e11-83c7-869f557e648b</id>
+    <storeName>CEDAR MARKET</storeName>
+    <purchaseDate>2026-11-08</purchaseDate>
+    <currency>LBP</currency>
+    <vat>89100</vat>
+    <totalAmount>899100</totalAmount>
+    <sourceImage>samples/cedar-market.png</sourceImage>
+    <items>
+      <item>
+        <name>MILK 1L</name>
+        <quantity>2</quantity>
+        <unitPrice>95000</unitPrice>
+        <category>Groceries</category>
+      </item>
+      <item>
+        <name>BREAD ARABIC</name>
+        <quantity>1</quantity>
+        <unitPrice>60000</unitPrice>
+        <category>Groceries</category>
+      </item>
+      <item>
+        <name>ZAATAR MIX</name>
+        <quantity>1</quantity>
+        <unitPrice>250000</unitPrice>
+        <category>Groceries</category>
+      </item>
+      <item>
+        <name>PANADOL 24</name>
+        <quantity>1</quantity>
+        <unitPrice>310000</unitPrice>
+        <category>Health</category>
+      </item>
+    </items>
+  </receipt>
+  <receipt>
+    <id>da4c0b6f-1844-452d-9e24-4882916f24c7</id>
+    <storeName>LE PETIT CAFE</storeName>
+    <purchaseDate>2026-11-15</purchaseDate>
+    <currency>EUR</currency>
+    <vat>1.84</vat>
+    <totalAmount>20.24</totalAmount>
+    <sourceImage>samples/petit-cafe.png</sourceImage>
+    <items>
+      <item>
+        <name>CAPPUCCINO</name>
+        <quantity>2</quantity>
+        <unitPrice>4.50</unitPrice>
+        <category>Restaurants</category>
+      </item>
+      <item>
+        <name>CROISSANT</name>
+        <quantity>2</quantity>
+        <unitPrice>2.20</unitPrice>
+        <category>Restaurants</category>
+      </item>
+      <item>
+        <name>ORANGE JUICE</name>
+        <quantity>1</quantity>
+        <unitPrice>5.00</unitPrice>
+        <category>Restaurants</category>
+      </item>
+    </items>
+  </receipt>
+  <receipt>
+    <id>159139ea-0137-43ac-b8b6-09fb4c31bea3</id>
+    <storeName>CITY PHARMACY</storeName>
+    <purchaseDate>2026-11-20</purchaseDate>
+    <currency>USD</currency>
+    <vat>2.61</vat>
+    <totalAmount>26.36</totalAmount>
+    <sourceImage>samples/city-pharmacy.png</sourceImage>
+    <items>
+      <item>
+        <name>VITAMIN C 1000</name>
+        <quantity>1</quantity>
+        <unitPrice>12.50</unitPrice>
+        <category>Health</category>
+      </item>
+      <item>
+        <name>BANDAGES</name>
+        <quantity>2</quantity>
+        <unitPrice>3.25</unitPrice>
+        <category>Health</category>
+      </item>
+      <item>
+        <name>TOOTHPASTE</name>
+        <quantity>1</quantity>
+        <unitPrice>4.75</unitPrice>
+        <category>Groceries</category>
+      </item>
+    </items>
+  </receipt>
+  <receipt>
+    <id>351be524-bffe-4fe9-8e02-8379c39c47d0</id>
+    <storeName>HAMRA BOOK STORE</storeName>
+    <purchaseDate>2026-11-22</purchaseDate>
+    <currency>USD</currency>
+    <vat>5.01</vat>
+    <totalAmount>50.51</totalAmount>
+    <sourceImage>samples/book-store.txt</sourceImage>
+    <items>
+      <item>
+        <name>NOTEBOOK A4</name>
+        <quantity>3</quantity>
+        <unitPrice>2.00</unitPrice>
+        <category>Education</category>
+      </item>
+      <item>
+        <name>JAVA TEXTBOOK</name>
+        <quantity>1</quantity>
+        <unitPrice>35.00</unitPrice>
+        <category>Education</category>
+      </item>
+      <item>
+        <name>PENCIL SET</name>
+        <quantity>1</quantity>
+        <unitPrice>4.50</unitPrice>
+        <category>Education</category>
+      </item>
+    </items>
+  </receipt>
+  <receipt>
+    <id>10b3eb2a-9048-48b1-90bd-b0f83db986d2</id>
+    <storeName>Massaad</storeName>
+    <purchaseDate>2026-11-30</purchaseDate>
+    <currency>LBP</currency>
+    <vat>0</vat>
+    <totalAmount>1300000</totalAmount>
+    <sourceImage>samples/massaad-receipt.png</sourceImage>
+    <items>
+      <item>
+        <name>TABLIYIT TAWOOK</name>
+        <quantity>2</quantity>
+        <unitPrice>550000</unitPrice>
+        <category>Restaurants</category>
+      </item>
+      <item>
+        <name>PEPSI</name>
+        <quantity>2</quantity>
+        <unitPrice>100000</unitPrice>
+        <category>Groceries</category>
+      </item>
+    </items>
+  </receipt>
+</receipts>

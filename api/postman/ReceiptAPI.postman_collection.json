@@ -1,0 +1,297 @@
+{
+  "info": {
+    "name": "Receipt Scanner API (Spring Boot + MongoDB)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CRUD requests for /receipts and /rates. Run them in order: the ids created by the POST requests are saved automatically."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "receiptId",
+      "value": ""
+    },
+    {
+      "key": "rateId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Receipts",
+      "item": [
+        {
+          "name": "1. POST /receipts (create)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeName\": \"POSTMAN MARKET\",\n  \"purchaseDate\": \"2026-11-25\",\n  \"currency\": \"USD\",\n  \"vat\": 1.1,\n  \"totalAmount\": 11.1,\n  \"items\": [\n    {\n      \"name\": \"MILK 1L\",\n      \"quantity\": 2,\n      \"unitPrice\": 2.5,\n      \"category\": \"Groceries\"\n    },\n    {\n      \"name\": \"PANADOL 24\",\n      \"quantity\": 1,\n      \"unitPrice\": 5.0,\n      \"category\": \"Health\"\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('receiptId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. GET /receipts (all)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts"
+          }
+        },
+        {
+          "name": "3. GET /receipts/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts/{{receiptId}}"
+          }
+        },
+        {
+          "name": "4. GET /receipts?store=",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts?store=POSTMAN%20MARKET"
+          }
+        },
+        {
+          "name": "5. GET /receipts?category=",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts?category=Health"
+          }
+        },
+        {
+          "name": "6. GET /receipts?from=&to= (period)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts?from=2026-11-01&to=2026-11-30"
+          }
+        },
+        {
+          "name": "7. PUT /receipts/{id} (update)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts/{{receiptId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeName\": \"POSTMAN MARKET (corrected)\",\n  \"purchaseDate\": \"2026-11-25\",\n  \"currency\": \"USD\",\n  \"vat\": 1.1,\n  \"totalAmount\": 11.1,\n  \"items\": [\n    {\n      \"name\": \"MILK 1L\",\n      \"quantity\": 2,\n      \"unitPrice\": 2.5,\n      \"category\": \"Groceries\"\n    },\n    {\n      \"name\": \"PANADOL 24\",\n      \"quantity\": 1,\n      \"unitPrice\": 5.0,\n      \"category\": \"Health\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "8. DELETE /receipts/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts/{{receiptId}}"
+          }
+        },
+        {
+          "name": "9. DELETE /receipts?before= (older than a date)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts?before=2026-11-10"
+          }
+        },
+        {
+          "name": "10. POST /receipts with errors (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/receipts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeName\": \"\",\n  \"currency\": \"DOLLARS\",\n  \"totalAmount\": -5,\n  \"items\": []\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rates (cache)",
+      "item": [
+        {
+          "name": "1. POST /rates (cache a rate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": \"LBP\",\n  \"to\": \"USD\",\n  \"date\": \"2026-11-25\",\n  \"rate\": 1.11e-05,\n  \"provider\": \"Postman test\",\n  \"sourceUrl\": \"https://api.frankfurter.dev/v2/rate/LBP/USD?date=2026-11-25\",\n  \"retrievalDate\": \"2026-11-29\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('rateId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. GET /rates?from=&to=&date= (is it cached?)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rates?from=LBP&to=USD&date=2026-11-25"
+          }
+        },
+        {
+          "name": "3. GET /rates (all)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rates"
+          }
+        },
+        {
+          "name": "4. GET /rates/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rates/{{rateId}}"
+          }
+        },
+        {
+          "name": "5. PUT /rates/{id} (update)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rates/{{rateId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": \"LBP\",\n  \"to\": \"USD\",\n  \"date\": \"2026-11-25\",\n  \"rate\": 1.12e-05,\n  \"provider\": \"Postman test\",\n  \"sourceUrl\": \"https://api.frankfurter.dev/v2/rate/LBP/USD?date=2026-11-25\",\n  \"retrievalDate\": \"2026-11-29\"\n}"
+            }
+          }
+        },
+        {
+          "name": "6. DELETE /rates/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rates/{{rateId}}"
+          }
+        },
+        {
+          "name": "7. DELETE /rates?before=",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rates?before=2026-11-10"
+          }
+        }
+      ]
+    }
+  ]
+}

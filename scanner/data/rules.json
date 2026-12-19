@@ -1,0 +1,25 @@
+{
+  "storeRules" : {
+    "CAFE" : "Restaurants",
+    "PHARMACY" : "Health",
+    "RESTAURANT" : "Restaurants"
+  },
+  "keywordRules" : {
+    "BREAD" : "Groceries",
+    "CHIPS" : "Groceries",
+    "CHOCOLATE DRINK" : "Groceries",
+    "EGGS" : "Groceries",
+    "ELECTRICITY" : "Utilities",
+    "ELLEVIRE" : "Groceries",
+    "FUEL" : "Transport",
+    "MILK" : "Groceries",
+    "NOTEBOOK" : "Education",
+    "PANADOL" : "Health",
+    "PENCIL" : "Education",
+    "PEPSI" : "Groceries",
+    "POPPINS" : "Groceries",
+    "TAXI" : "Transport",
+    "TEXTBOOK" : "Education",
+    "ZAATAR" : "Groceries"
+  }
+}

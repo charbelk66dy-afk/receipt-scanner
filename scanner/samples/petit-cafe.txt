@@ -1,0 +1,11 @@
+LE PETIT CAFE
+Rue de Rivoli, Paris
+Date: 15/11/2026 09:10
+--------------------------
+CAPPUCCINO       2 x 4.50
+CROISSANT        2 x 2.20
+ORANGE JUICE     1 x 5.00
+--------------------------
+SUBTOTAL              18.40
+VAT 10%                1.84
+TOTAL EUR             20.24

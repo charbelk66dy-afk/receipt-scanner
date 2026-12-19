@@ -1,0 +1,11 @@
+# Build output
+target/
+*.class
+# IDE files
+nbactions.xml
+nbproject/
+.idea/
+*.iml
+.vscode/
+# Tesseract language data (download separately, see README)
+scanner/tessdata/

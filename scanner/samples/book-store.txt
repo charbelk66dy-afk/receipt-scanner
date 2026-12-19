@@ -1,0 +1,11 @@
+HAMRA BOOK STORE
+Hamra Street, Beirut
+Date: 22/11/2026 17:05
+--------------------------
+NOTEBOOK A4      3 x 2.00
+JAVA TEXTBOOK    1 x 35.00
+PENCIL SET       1 x 4.50
+--------------------------
+SUBTOTAL              45.50
+VAT 11%                5.01
+TOTAL USD             50.51
